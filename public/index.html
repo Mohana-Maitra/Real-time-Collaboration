@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-time Collaboration Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="auth-section" class="card">
+        <h1>Collab Platform</h1>
+        <p class="muted">Sign in or create an account</p>
+        <form id="auth-form" class="stack">
+          <input id="username" type="text" placeholder="Username" required />
+          <input id="password" type="password" placeholder="Password (min 6 chars)" required />
+          <div class="row">
+            <button type="submit" id="login-btn">Login</button>
+            <button type="button" id="register-btn">Register</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="app-section" class="hidden">
+        <header class="topbar">
+          <h2>Documents</h2>
+          <div class="row">
+            <span id="current-user" class="pill"></span>
+            <button id="logout-btn">Logout</button>
+          </div>
+        </header>
+
+        <div class="layout">
+          <aside class="sidebar card">
+            <form id="new-doc-form" class="row">
+              <input id="new-doc-title" type="text" placeholder="New document title" required />
+              <button type="submit">Create</button>
+            </form>
+            <ul id="doc-list" class="list"></ul>
+          </aside>
+
+          <section class="editor-panel card">
+            <div class="editor-toolbar">
+              <strong id="doc-title">No document selected</strong>
+              <div class="row wrap">
+                <select id="share-user-select"></select>
+                <button id="share-btn">Share</button>
+                <button id="save-btn">Save Version</button>
+              </div>
+            </div>
+            <textarea id="editor" placeholder="Select a document to start editing..." disabled></textarea>
+            <small id="status" class="muted"></small>
+            <h3>Version History</h3>
+            <ul id="version-list" class="list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
